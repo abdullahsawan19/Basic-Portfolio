@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfolio Template</title>
+    <meta
+      name="description"
+      content="Personal portfolio one-page template (HTML/CSS/JS)."
+    />
+    <style>
+      :root {
+        --bg: #0f172a; /* slate-900 */
+        --bg-soft: #111827; /* gray-900 */
+        --card: #111827;
+        --text: #e5e7eb; /* gray-200 */
+        --muted: #94a3b8; /* slate-400 */
+        --brand: #22d3ee; /* cyan-400 */
+        --brand-2: #a78bfa; /* violet-400 */
+        --accent: #34d399; /* emerald-400 */
+        --danger: #f87171; /* rose-400 */
+        --ring: rgba(34, 211, 238, 0.35);
+        --radius: 16px;
+        --shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+        --maxw: 1100px;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #f8fafc;
+          --bg-soft: #ffffff;
+          --card: #ffffff;
+          --text: #0f172a;
+          --muted: #475569;
+          --ring: rgba(99, 102, 241, 0.25);
+        }
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto,
+          "Noto Kufi Arabic", Tahoma, Arial, sans-serif;
+        background: radial-gradient(
+            1200px 600px at 80% -10%,
+            rgba(34, 211, 238, 0.18),
+            transparent
+          ),
+          radial-gradient(
+            800px 500px at 10% 10%,
+            rgba(167, 139, 250, 0.12),
+            transparent
+          ),
+          var(--bg);
+        color: var(--text);
+        line-height: 1.7;
+      } /* Header / Navbar */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: saturate(180%) blur(10px);
+        background: linear-gradient(
+          to bottom,
+          rgba(15, 23, 42, 0.85),
+          rgba(15, 23, 42, 0.55)
+        );
+        border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      }
+      .nav-inner {
+        max-width: var(--maxw);
+        margin: auto;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 10px 16px;
+      }
+      .brand {
+        font-weight: 800;
+        letter-spacing: 0.3px;
+      }
+      .brand b {
+        color: var(--brand);
+      }
+      /* الاساسي (ديسكتوب) */
+      .nav ul {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0 0 0 auto;
+        padding: 0;
+      }
+
+      .nav a {
+        display: inline-block;
+        padding: 10px 12px;
+        border-radius: 12px;
+        text-decoration: none;
+        color: var(--text);
+        font-weight: 600;
+        font-size: 14px;
+        opacity: 0.9;
+      }
+      .nav a.active,
+      .nav a:hover {
+        background: rgba(34, 211, 238, 0.12);
+        outline: 1px solid rgba(34, 211, 238, 0.25);
+      }
+
+      /* زرار القائمة */
+      .menu-toggle {
+        display: none;
+        font-size: 24px;
+        background: none;
+        border: none;
+        color: var(--text);
+        cursor: pointer;
+        margin-left: auto;
+      }
+
+      /* الموبايل */
+      @media (max-width: 768px) {
+        .nav ul {
+          display: none; /* يبدأ مخفي */
+          flex-direction: column;
+          width: 100%;
+          margin-top: 10px;
+          background: var(--bg-soft);
+          border-radius: 12px;
+          padding: 10px;
+        }
+        .nav ul.show {
+          display: flex; /* يظهر لما نضيف .show */
+        }
+        .menu-toggle {
+          display: block; /* زرار ☰ يبان */
+        }
+      }
+
+      .nav a.active,
+      .nav a:hover {
+        background: rgba(34, 211, 238, 0.12);
+        outline: 1px solid rgba(34, 211, 238, 0.25);
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+        margin-inline-start: 8px;
+      }
+      .btn {
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.06),
+          rgba(255, 255, 255, 0)
+        );
+        color: var(--text);
+        padding: 9px 14px;
+        border-radius: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: var(--shadow);
+      }
+      .btn:hover {
+        border-color: var(--brand);
+        box-shadow: 0 8px 30px rgba(34, 211, 238, 0.25);
+      } /* Hero / Cover */
+      .hero {
+        max-width: var(--maxw);
+        margin: 24px auto;
+        padding: 24px 16px 0;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 28px;
+        align-items: center;
+      }
+      .card {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.05),
+          rgba(255, 255, 255, 0)
+        );
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        padding: 24px;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+      }
+      .title {
+        font-size: 42px;
+        line-height: 1.15;
+        margin: 0 0 10px;
+        font-weight: 900;
+      }
+      .subtitle {
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .hero-cta {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px dashed rgba(148, 163, 184, 0.35);
+        font-weight: 700;
+        color: var(--muted);
+      }
+      .avatar {
+        aspect-ratio: 1 / 1;
+        width: 100%;
+        max-width: 360px;
+        border-radius: 24px;
+        object-fit: contain;
+        background-color: #fff; /* أو لون قريب من الصورة */
+        border: 2px solid rgba(148, 163, 184, 0.25);
+        box-shadow: var(--shadow);
+      }
+      /* Sections */
+      section {
+        max-width: var(--maxw);
+        margin: 48px auto;
+        padding: 0 16px;
+      }
+      section h2 {
+        margin: 0 0 16px;
+        font-size: 28px;
+        font-weight: 900;
+        border-inline-start: 6px solid var(--brand);
+        padding-inline-start: 10px;
+      }
+      .grid {
+        display: grid;
+        gap: 16px;
+      }
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      } /* About */
+      .about p {
+        margin: 0;
+        color: var(--text);
+      } /* Timelines (Education / Experience) */
+      .timeline {
+        position: relative;
+        padding: 8px 0 8px 12px;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        inset-inline-start: 6px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(var(--brand), var(--brand-2));
+        border-radius: 4px;
+      }
+      .tl-item {
+        position: relative;
+        margin: 0 0 14px;
+        padding: 12px 14px 12px 28px;
+        background: var(--card);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 16px;
+      }
+      .tl-item::before {
+        content: "";
+        position: absolute;
+        inset-inline-start: -1px;
+        top: 16px;
+        width: 12px;
+        height: 12px;
+        background: var(--brand);
+        border: 2px solid var(--bg);
+        border-radius: 50%;
+        box-shadow: 0 0 0 3px var(--ring);
+      }
+      .tl-title {
+        margin: 0 0 6px;
+        font-weight: 800;
+      }
+      .tl-meta {
+        color: var(--muted);
+        font-size: 14px;
+        margin-bottom: 6px;
+      } /* Skills */
+      .skill {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--card);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        padding: 10px 12px;
+        border-radius: 12px;
+      }
+      .bar {
+        position: relative;
+        height: 10px;
+        background: rgba(148, 163, 184, 0.25);
+        border-radius: 999px;
+        overflow: hidden;
+        flex: 1;
+      }
+      .fill {
+        position: absolute;
+        inset: 0;
+        inline-size: var(--p, 50%);
+        background: linear-gradient(90deg, var(--brand), var(--brand-2));
+      } /* Cards (Projects / Services) */
+      .card-min {
+        background: var(--card);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 16px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .card-min h3 {
+        margin: 0;
+        font-size: 18px;
+      }
+      .tag {
+        display: inline-block;
+        font-size: 12px;
+        padding: 4px 8px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        color: var(--muted);
+      }
+      .tags {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      } /* Testimonials */
+      .testimonial {
+        background: var(--card);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 16px;
+        padding: 16px;
+      }
+      .t-name {
+        font-weight: 800;
+      } /* Contact */
+      form {
+        display: grid;
+        gap: 12px;
+        max-width: 720px;
+      }
+      label {
+        font-weight: 700;
+      }
+      input,
+      textarea {
+        width: 100%;
+        background: var(--bg-soft);
+        color: var(--text);
+        border: 1px solid rgba(148, 163, 184, 0.3);
+        border-radius: 12px;
+        padding: 10px 12px;
+        outline: 0;
+      }
+      input:focus,
+      textarea:focus {
+        border-color: var(--brand);
+        box-shadow: 0 0 0 4px var(--ring);
+      } /* Footer */
+      footer {
+        max-width: var(--maxw);
+        margin: 48px auto 24px;
+        padding: 0 16px;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      } /* Utilities */
+      .muted {
+        color: var(--muted);
+      }
+      .flex {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .center {
+        text-align: center;
+      } /* Responsive */
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .grid-3 {
+          grid-template-columns: 1fr;
+        }
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+      } /* Print to PDF */
+      @media print {
+        body {
+          background: #fff;
+          color: #000;
+        }
+        .nav,
+        .actions,
+        #backToTop {
+          display: none !important;
+        }
+        section {
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+        .card,
+        .card-min,
+        .timeline .tl-item,
+        .testimonial {
+          box-shadow: none;
+          border: 1px solid #ccc;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <header class="nav">
+      <div class="nav-inner">
+        <div class="brand" aria-label="brand"><b>PORT</b>FOLIO</div>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <nav aria-label="main menu">
+          <ul>
+            <li><a href="#cover" class="active">Cover</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#services">Services</a></li>
+            <!-- <li><a href="#experience">Experience</a></li> -->
+            <!-- <li><a href="#achievements">Achievements</a></li> -->
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="actions">
+          <button class="btn" id="printBtn" title="Save PDF">
+            Download PDF
+          </button>
+          <button class="btn" id="themeBtn" title="Toggle Theme">
+            Toggle Theme
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO / COVER -->
+    <section id="cover" class="hero">
+      <div class="card">
+        <h1 class="title">Abdullah Sawan</h1>
+        <br />
+        <h4 class="subtitle">Full‑Stack Devolper</h4>
+        <p class="muted">
+          I'm a passionate web developer with experience across multiple
+          technologies, building modern, responsive, and user-friendly
+          applications. I love turning ideas into scalable digital solutions
+          that create real impact.
+        </p>
+      </div>
+      <div class="center">
+        <img class="avatar" src="my_image.jpg" alt="Profile Picture" />
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+      <h2>About</h2>
+      <div class="card">
+        <p>
+          I’m a dedicated web developer who enjoys solving problems and creating
+          digital experiences that make life easier. I focus on writing clean,
+          maintainable code and delivering projects that balance functionality
+          with great user experience.
+        </p>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <h2>Education</h2>
+      <div class="timeline">
+        <article class="tl-item">
+          <h3 class="tl-title">Al-Alson Higher Institute</h3>
+          <div class="tl-meta">2022 – 2026 • Grade: Very Good</div>
+        </article>
+        <article class="tl-item">
+          <h3 class="tl-title">Certified Courses</h3>
+          <div class="tl-meta">2025</div>
+          <div class="muted">
+            Angular Advanced, Node.js APIs, React.Js , Express
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="grid grid-2">
+        <div class="skill"><b>Angular</b></div>
+        <div class="skill"><b>TypeScript</b></div>
+        <div class="skill"><b>Node.js</b></div>
+        <div class="skill"><b>MongoDB</b></div>
+        <div class="skill"><b>HTML/CSS</b></div>
+        <div class="skill"><b>Git/Github</b></div>
+        <div class="skill"><b>React</b></div>
+        <div class="skill"><b>MUI</b></div>
+        <div class="skill"><b>Bootstrap</b></div>
+        <div class="skill"><b>Express</b></div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="grid grid-3">
+        <article class="card-min">
+          <h3>Store Dashboard</h3>
+          <p class="muted">Admin panel for products, orders with user roles.</p>
+          <div class="tags">
+            <span class="tag">Angular</span><span class="tag">RxJS</span
+            ><span class="tag">REST</span>
+          </div>
+          <a class="btn" href="#" target="_blank" rel="noopener">Preview</a>
+        </article>
+        <article class="card-min">
+          <h3>E‑Commerce Frontend</h3>
+          <p class="muted">
+            Fast shopping experience with cart, wishlist and demo checkout.
+          </p>
+          <div class="tags">
+            <span class="tag">Angular</span><span class="tag">Tailwind</span
+            ><span class="tag">Stripe</span>
+          </div>
+          <a class="btn" href="#" target="_blank" rel="noopener">Preview</a>
+        </article>
+        <article class="card-min">
+          <h3>Booking API</h3>
+          <p class="muted">REST services for users and bookings management.</p>
+          <div class="tags">
+            <span class="tag">Node</span><span class="tag">Express</span
+            ><span class="tag">MongoDB</span>
+          </div>
+          <a class="btn" href="#" target="_blank" rel="noopener">Source</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <h2>Services</h2>
+      <div class="grid grid-3">
+        <div class="card-min">
+          <h3>Frontend Development</h3>
+          <p class="muted">
+            Building responsive and interactive user interfaces.
+          </p>
+        </div>
+        <div class="card-min">
+          <h3>APIs & Backend</h3>
+          <p class="muted">Designing RESTful APIs, security and JWT auth.</p>
+        </div>
+        <div class="card-min">
+          <h3>Performance Optimization</h3>
+          <p class="muted">
+            Measuring and improving performance & Core Web Vitals.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <!-- <section id="experience">
+      <h2>Work Experience</h2>
+      <div class="timeline">
+        <article class="tl-item">
+          <h3 class="tl-title">Frontend Developer — Example Company</h3>
+          <div class="tl-meta">2023 – Present</div>
+          <div class="muted">
+            Developed dashboards, reusable components and optimized performance.
+          </div>
+        </article>
+        <article class="tl-item">
+          <h3 class="tl-title">Intern — Tech Company</h3>
+          <div class="tl-meta">2022</div>
+          <div class="muted">
+            Contributed to internal projects and code documentation.
+          </div>
+        </article>
+      </div>
+    </section> -->
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements">
+      <h2>Achievements</h2>
+      <div class="grid grid-3">
+        <div class="card-min">
+          <h3>Full Mark in Cours</h3>
+          <p class="muted">Full Mark in Project For NTI Final Project</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+      <h2>Testimonials</h2>
+      <div class="grid grid-3" id="tList">
+        <blockquote class="testimonial">
+          <p>“Professional and always on time. Great experience.”</p>
+          <div class="t-name">Ahmed Ali • Project Manager</div>
+        </blockquote>
+        <blockquote class="testimonial">
+          <p>“Clean delivery and maintainable code. Highly recommend.”</p>
+          <div class="t-name">Sara Mohamed • Team Lead</div>
+        </blockquote>
+        <blockquote class="testimonial">
+          <p>“Fast delivery and great communication throughout.”</p>
+          <div class="t-name">Client • Store Owner</div>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2>Contact Me</h2>
+      <form id="contactForm" action="mailto:example@email.com" method="post">
+        <div class="grid grid-2">
+          <div>
+            <label for="name">Name</label>
+            <input
+              id="name"
+              name="name"
+              placeholder="Enter your name"
+              required
+            />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input
+              id="email"
+              type="email"
+              name="email"
+              placeholder="email@example.com"
+              required
+            />
+          </div>
+        </div>
+        <div>
+          <label for="message">Message</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="5"
+            placeholder="Write your message..."
+            required
+          ></textarea>
+        </div>
+        <div class="flex">
+          <button type="submit" class="btn">Send</button>
+          <span class="muted"
+            >Or reach me on LinkedIn/GitHub from the footer</span
+          >
+        </div>
+      </form>
+    </section>
+
+    <footer>
+      <small>© <span id="year"></span> Your Name — All rights reserved</small>
+      <div class="flex muted">
+        <span>📧 abdullahsawan19@gmail.com</span>
+        <span>•</span>
+        <span
+          ><a href="https://www.linkedin.com/in/abdullah-sawan-064ba127a/"
+            >linkedin</a
+          ></span
+        >
+        <span>•</span>
+        <span><a href="https://github.com/abdullahsawan19"> github</a></span>
+      </div>
+    </footer>
+
+    <button
+      id="backToTop"
+      class="btn"
+      style="
+        position: fixed;
+        inset-inline-end: 16px;
+        inset-block-end: 16px;
+        display: none;
+      "
+    >
+      ⬆️ Back to top
+    </button>
+
+    <script>
+      // Toggle menu on mobile
+      const menuToggle = document.getElementById("menuToggle");
+      const navMenu = document.querySelector(".nav ul");
+      menuToggle.addEventListener("click", () => {
+        navMenu.classList.toggle("show");
+      });
+
+      // Active link on scroll
+      const links = document.querySelectorAll(".nav a");
+      const sections = [...links].map((a) =>
+        document.querySelector(a.getAttribute("href"))
+      );
+      const setActive = () => {
+        const y = window.scrollY + 120; // offset for sticky header
+        sections.forEach((sec, i) => {
+          if (!sec) return;
+          const top = sec.offsetTop,
+            bottom = top + sec.offsetHeight;
+          const a = links[i];
+          if (y >= top && y < bottom) a.classList.add("active");
+          else a.classList.remove("active");
+        });
+      };
+      addEventListener("scroll", setActive);
+      setActive();
+
+      // Print to PDF
+      document
+        .getElementById("printBtn")
+        .addEventListener("click", () => window.print());
+
+      // Theme toggle (light/dark by toggling a class on body)
+      const themeBtn = document.getElementById("themeBtn");
+      themeBtn.addEventListener("click", () => {
+        const light = document.documentElement.dataset.theme === "light";
+        document.documentElement.dataset.theme = light ? "dark" : "light";
+        if (!light) {
+          // switch to light
+          document.documentElement.style.setProperty("--bg", "#f8fafc");
+          document.documentElement.style.setProperty("--bg-soft", "#ffffff");
+          document.documentElement.style.setProperty("--card", "#ffffff");
+          document.documentElement.style.setProperty("--text", "#0f172a");
+          document.documentElement.style.setProperty("--muted", "#475569");
+          document.documentElement.style.setProperty(
+            "--ring",
+            "rgba(99,102,241,.25)"
+          );
+        } else {
+          // back to dark
+          document.documentElement.style.setProperty("--bg", "#0f172a");
+          document.documentElement.style.setProperty("--bg-soft", "#111827");
+          document.documentElement.style.setProperty("--card", "#111827");
+          document.documentElement.style.setProperty("--text", "#e5e7eb");
+          document.documentElement.style.setProperty("--muted", "#94a3b8");
+          document.documentElement.style.setProperty(
+            "--ring",
+            "rgba(34,211,238,.35)"
+          );
+        }
+      });
+
+      // Footer year
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Back to top
+      const btt = document.getElementById("backToTop");
+      addEventListener("scroll", () => {
+        btt.style.display = window.scrollY > 600 ? "block" : "none";
+      });
+      btt.addEventListener("click", () =>
+        window.scrollTo({ top: 0, behavior: "smooth" })
+      );
+
+      // Simple testimonial auto-rotate
+      const tList = document.getElementById("tList");
+      let idx = 0;
+      setInterval(() => {
+        const items = [...tList.children];
+        if (!items.length) return;
+        items.forEach((el) => (el.style.opacity = ".6"));
+        items[idx % items.length].style.opacity = "1";
+        idx++;
+      }, 3000);
+    </script>
+  </body>
+</html>
